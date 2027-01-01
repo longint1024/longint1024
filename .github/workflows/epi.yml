@@ -1,0 +1,37 @@
+name: EPI Night Shift
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 16 * * *'
+  push:
+    branches: [main]
+    paths: [epi.py, .github/workflows/epi.yml]
+permissions:
+  contents: write
+concurrency: epi-map
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 epi.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish generated SVG
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          out="$RUNNER_TEMP/night"
+          mkdir "$out"
+          cp epi.svg "$out/"
+          if git ls-remote --exit-code --heads origin epi-night >/dev/null; then
+            git fetch origin refs/heads/epi-night
+            git switch -c epi-night FETCH_HEAD
+          else
+            git switch --orphan epi-night
+          fi
+          cp "$out/epi.svg" .
+          git add epi.svg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh EPI calendar'
+          git push origin HEAD:refs/heads/epi-night
