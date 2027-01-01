@@ -1,4 +1,4 @@
-![Xin Shao — spiral k-space acquisition and image reconstruction](./spiral.gif)
+![Xin Shao](./Xin-Shao-kspace.gif)
 
 I design RF pulses and develop MRI sequences for ultra-high-field scanners. My favorite problems involve turning a desired excitation pattern into waveforms a scanner can play.
 
