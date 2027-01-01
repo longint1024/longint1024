@@ -2,8 +2,8 @@
 
 ### About me
 
-I design RF pulses and develop MRI sequences for
-ultra-high-field scanners. I enjoy turning physical
+Design RF pulses and develop MRI sequences for
+ultra-high-field scanners. Enjoy turning physical
 problems into computational ones.
 
 ### Selected Projects
